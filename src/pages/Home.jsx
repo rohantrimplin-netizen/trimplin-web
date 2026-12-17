@@ -4,6 +4,7 @@ import TreeHero from '../components/TreeHero.jsx'
 import GrowthBoard from '../components/GrowthBoard.jsx'
 import GrowthRings from '../components/GrowthRings.jsx'
 import Icon from '../components/Icon.jsx'
+import { AnniversaryIntro, AnniversarySeal, useAnniversaryIntro } from '../components/Anniversary.jsx'
 import { Reveal, SectionHead, Marquee, FAQList, CTABand } from '../components/ui.jsx'
 import {
   company, services, industries, homeProcess, team, testimonials, partners, blogPosts, faqGroups,
@@ -17,15 +18,17 @@ const homeFaq = [
 ]
 
 export default function Home() {
+  const intro = useAnniversaryIntro()
   return (
     <>
+      <AnniversaryIntro open={intro.open} onClose={intro.close} />
       {/* ---------------- HERO ---------------- */}
       <section className="hero">
         <div className="hero-grid-bg" aria-hidden="true" />
         <div className="container hero-inner">
           <div className="hero-copy">
             <motion.span className="pill" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-              <span className="pill-dot" /> ISO 9001:2015 · Trusted in 17+ countries
+              <span className="pill-dot" /><span><strong className="pill-ten">Celebrating 10 years</strong> · ISO 9001:2015 · 17+ countries</span>
             </motion.span>
             <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
               One root.<br />
@@ -50,7 +53,9 @@ export default function Home() {
               </div>
             </motion.div>
           </div>
-          <TreeHero />
+          <TreeHero>
+            <AnniversarySeal onClick={intro.replay} hidden={intro.open} />
+          </TreeHero>
         </div>
       </section>
 

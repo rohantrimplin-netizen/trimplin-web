@@ -50,7 +50,7 @@ const draw = (delay, duration = 1.4) => ({
   transition: { pathLength: { delay, duration, ease: [0.65, 0, 0.35, 1] }, opacity: { delay, duration: 0.2 } },
 })
 
-export default function TreeHero() {
+export default function TreeHero({ children }) {
   return (
     <div className="tree-hero">
       <div className="beam" aria-hidden="true" />
@@ -159,6 +159,7 @@ export default function TreeHero() {
       >
         Rooted in Kolkata · Growing in 17+ countries
       </motion.div>
+      {children}
     </div>
   )
 }
