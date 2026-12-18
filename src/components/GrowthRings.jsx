@@ -31,7 +31,7 @@ export default function GrowthRings() {
             />
           ))}
           <circle cx="230" cy="230" r="30" fill="url(#ringCore)" />
-          <text x="230" y="236" textAnchor="middle" fill="#06130f" fontWeight="800" fontSize="15">2015</text>
+          <text x="230" y="236" textAnchor="middle" fill="#06130f" fontWeight="800" fontSize="15">2017</text>
           {stats.map((s, i) => {
             const a = (-60 + i * 80) * (Math.PI / 180)
             const r = rings[i]

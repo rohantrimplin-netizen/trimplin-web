@@ -262,7 +262,7 @@ export const values = [
 ]
 
 export const timeline = [
-  { year: '2015', title: 'The seed is planted', text: 'Founded as an academic editing service for research papers and theses.' },
+  { year: '2017', title: 'The seed is planted', text: 'Founded as an academic editing service for research papers and theses.' },
   { year: '2017', title: 'First branches', text: 'Added journal publication support and research consultation.' },
   { year: '2019', title: 'Creative growth', text: 'Launched graphics design services.' },
   { year: '2021', title: 'Digital canopy', text: 'Added IT and development capabilities.' },
@@ -321,9 +321,20 @@ export const videoTestimonials = [
   { name: 'Michael Chen', title: 'Journal Publication', text: 'His journey from reviewer comments to acceptance.' },
 ]
 
+// Logos live in public/partners/ (same artwork as the previous trimplin.com).
 export const partners = [
-  'Toppr', 'Sun Pharma', 'Paytm Money', 'Teesas Education', 'GoKampus', 'Sprint Corporation',
-  'Preply', 'Shikho', 'OneMetric', 'Monginis', 'Stepapp', 'Lumexa Learning',
+  { name: 'Toppr', logo: '/partners/toppr.png' },
+  { name: 'Sun Pharma', logo: '/partners/sun-pharma.png' },
+  { name: 'Paytm Money', logo: '/partners/paytm-money.png' },
+  { name: 'Teesas Education', logo: '/partners/teesas.png' },
+  { name: 'GoKampus', logo: '/partners/gokampus.jpg' },
+  { name: 'Sprint Corporation', logo: '/partners/sprint.svg' },
+  { name: 'Preply', logo: '/partners/preply.png' },
+  { name: 'Shikho', logo: '/partners/shikho.png' },
+  { name: 'OneMetric', logo: '/partners/onemetric.png' },
+  { name: 'Monginis', logo: '/partners/monginis.png' },
+  { name: 'Stepapp', logo: '/partners/stepapp.png' },
+  { name: 'Lumexa Learning', logo: '/partners/lumexa.png' },
 ]
 
 export const blogPosts = [

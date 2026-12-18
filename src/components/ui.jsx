@@ -55,8 +55,8 @@ export function Marquee({ items }) {
     <div className="marquee" aria-label="Our partners">
       <div className="marquee-track">
         {row.map((p, i) => (
-          <span className="marquee-item" key={i}>
-            <Icon name="leaf" size={16} /> {p}
+          <span className="partner-tile" key={i} title={p.name} aria-hidden={i >= items.length || undefined}>
+            <img src={p.logo} alt={p.name} loading="lazy" decoding="async" />
           </span>
         ))}
       </div>
