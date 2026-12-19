@@ -298,6 +298,19 @@ main, .footer, .navbar, .topbar { position: relative; z-index: 1; }
 .ring-stat strong { display: block; font-family: var(--font-h); font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1.2; margin: 0.3rem 0; }
 .ring-stat > span:last-child { color: var(--muted); font-weight: 600; }
 
+/* ---------- Decade growth chart (home) ---------- */
+.decade-visual {
+  width: 100%; max-width: 540px; margin: 0 auto; color: var(--text);
+  padding: 1rem 1rem 0.4rem; border-radius: 24px; border: 1px solid var(--border);
+  background: radial-gradient(120% 90% at 80% 0%, rgba(184, 240, 7, 0.08), transparent 60%), var(--surface);
+  filter: drop-shadow(0 0 40px rgba(111, 212, 131, 0.12));
+}
+.decade-visual svg { display: block; width: 100%; height: auto; overflow: visible; }
+.decade-year { font-family: var(--font-h); font-size: 12px; font-weight: 700; fill: var(--muted); }
+.decade-year.on { fill: var(--g1-soft); }
+.decade-tag { font-family: var(--font-h); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; fill: var(--text); }
+.decade-caption { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--g1); }
+
 /* ---------- Seed process ---------- */
 .seed-process { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 .seed-line { position: absolute; top: 10px; left: 6%; width: 88%; height: 80px; z-index: 0; }
@@ -329,6 +342,12 @@ main, .footer, .navbar, .topbar { position: relative; z-index: 1; }
 }
 .team-card:hover .leaf-avatar { border-radius: 50%; transform: rotate(0); }
 .leaf-avatar span { transform: rotate(8deg); font-family: var(--font-h); font-weight: 800; font-size: 1.6rem; color: #04130d; }
+.leaf-avatar.has-photo { width: 120px; height: 120px; padding: 4px; overflow: hidden; }
+.leaf-avatar.has-photo img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block;
+  border-radius: inherit; transform: rotate(8deg) scale(1.15); transition: transform 0.5s; background: var(--surface);
+}
+.team-card:hover .leaf-avatar.has-photo img { transform: rotate(0) scale(1.05); }
 
 /* ---------- Testimonials ---------- */
 .testi-scroller { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(320px, 1fr); gap: 1.2rem; overflow-x: auto; padding-bottom: 1rem; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--g2) transparent; }
@@ -780,3 +799,8 @@ textarea { resize: vertical; }
   .ten-seal { right: auto; left: 0; bottom: 9%; }
   .ten-copy p { font-size: 0.95rem; }
 }
+
+/* ---------- Form submission states ---------- */
+.hp-field { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.form-error { margin: 0 0 0.9rem; padding: 0.7rem 0.9rem; border-radius: 12px; border: 1px solid rgba(255, 110, 110, 0.4); background: rgba(255, 90, 90, 0.08); color: #ffb3b3; font-size: 0.9rem; }
+.btn[disabled] { opacity: 0.7; cursor: progress; }

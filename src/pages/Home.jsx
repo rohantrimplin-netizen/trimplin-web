@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import TreeHero from '../components/TreeHero.jsx'
 import GrowthBoard from '../components/GrowthBoard.jsx'
-import GrowthRings from '../components/GrowthRings.jsx'
+import GrowthTimeline from '../components/GrowthTimeline.jsx'
+import TeamCard from '../components/TeamCard.jsx'
 import Icon from '../components/Icon.jsx'
 import { AnniversaryIntro, AnniversarySeal, useAnniversaryIntro } from '../components/Anniversary.jsx'
 import { Reveal, SectionHead, Marquee, FAQList, CTABand } from '../components/ui.jsx'
@@ -107,8 +108,8 @@ export default function Home() {
       {/* ---------------- STATS (RINGS) ---------------- */}
       <section className="section section-alt">
         <div className="container">
-          <SectionHead eyebrow="Growth Rings" title='Every ring tells a <span class="grad-text">story of growth</span>' text="Like the rings of a tree, our numbers grow every year — one project, one client, one country at a time." />
-          <GrowthRings />
+          <SectionHead eyebrow="A Decade of Growth" title='From one seed to a <span class="grad-text">forest of results</span>' text="Ten seasons, one steady climb — one project, one client, one country at a time." />
+          <GrowthTimeline />
         </div>
       </section>
 
@@ -179,15 +180,7 @@ export default function Home() {
         <div className="container">
           <SectionHead eyebrow="Leadership" title="The people who tend the tree" />
           <div className="team-grid">
-            {team.map((m, i) => (
-              <Reveal key={m.name} delay={i * 0.07} className="team-card">
-                <div className="leaf-avatar">
-                  <span>{m.name.replace(/^(Mr|Mrs|Ms|Dr)\.\s*/, '').split(' ').map((w) => w[0]).join('')}</span>
-                </div>
-                <h3>{m.name}</h3>
-                <p>{m.role}</p>
-              </Reveal>
-            ))}
+            {team.map((m, i) => <TeamCard key={m.name} member={m} delay={i * 0.07} />)}
           </div>
         </div>
       </section>

@@ -245,11 +245,11 @@ export const deliverSteps = [
 ]
 
 export const team = [
-  { name: 'Mr. Sudipto Mondal', role: 'CEO, Chairman' },
-  { name: 'Mrs. Pousali Ganguly', role: 'CEO, Global Director' },
-  { name: 'Mr. Tapas Bhowmick', role: 'General Secretary' },
-  { name: 'Mr. Abhik Paul', role: 'Operational Head' },
-  { name: 'Mr. Shashidhar Naidu', role: 'Business Head' },
+  { name: 'Mr. Sudipto Mondal', role: 'CEO, Chairman', photo: '/team/sudipto-mondal.jpg' },
+  { name: 'Mrs. Pousali Ganguly', role: 'CEO, Global Director', photo: '/team/pousali-ganguly.jpg' },
+  { name: 'Mr. Tapas Bhowmick', role: 'General Secretary', photo: '/team/tapas-bhowmick.jpg' },
+  { name: 'Mr. Abhik Paul', role: 'Operational Head', photo: '/team/abhik-paul.jpg' },
+  { name: 'Mr. Shashidhar Naidu', role: 'Business Head', photo: '/team/shashidhar-naidu.jpg' },
 ]
 
 export const values = [
@@ -262,8 +262,7 @@ export const values = [
 ]
 
 export const timeline = [
-  { year: '2017', title: 'The seed is planted', text: 'Founded as an academic editing service for research papers and theses.' },
-  { year: '2017', title: 'First branches', text: 'Added journal publication support and research consultation.' },
+  { year: '2017', title: 'The seed is planted', text: 'Founded as an academic editing service for research papers and theses, soon branching into journal publication support and research consultation.' },
   { year: '2019', title: 'Creative growth', text: 'Launched graphics design services.' },
   { year: '2021', title: 'Digital canopy', text: 'Added IT and development capabilities.' },
   { year: '2023', title: 'Global reach', text: '5000+ projects across 15+ countries with 98% satisfaction.' },

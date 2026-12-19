@@ -4,9 +4,9 @@ import Icon from './Icon.jsx'
 import { centre, limb, rosette, LEAF_D, LEAF_RIB } from './treeKit.js'
 
 /* =====================================================================
-   Hero tree, drawn in the Trimplin "T" style:
-   - a tapered trunk that runs navy → blue → cyan like the logo's stem
-   - a sweeping lime → green crown that curls over like the logo's top bar
+   Hero tree in Trimplin's colours:
+   - a tapered trunk that runs navy → blue → cyan like the logo's stem,
+     ending in a lime leafy tip
    - four branches whose tips blossom into Trimplin's services
    All wood is drawn as filled, tapered shapes (not flat lines) and is
    revealed by animated strokes in a mask, so it still "grows".
@@ -15,9 +15,8 @@ const W = 600
 const H = 640
 
 // ---- the tree ------------------------------------------------------------
-const TRUNK = [[300, 612], [292, 470], [312, 300], [300, 100]]
-const CROWN_L = [[178, 66], [222, 98], [262, 106], [300, 99]] // the thick head of the "T"
-const CROWN_R = [[300, 99], [372, 86], [474, 30], [462, 110]] // sweeping curl to the right
+const TRUNK = [[300, 612], [292, 470], [312, 300], [300, 118]]
+const TOP = TRUNK[3] // the leader tip, crowned with leaves (no "T" bar)
 
 const BRANCHES = [
   { P: [[298, 462], [248, 452], [168, 420], [150, 350]], w: [15, 3] },
@@ -55,10 +54,9 @@ const LEAVES = [
   [210, 248, -110, 0.85], [206, 258, -160, 0.7], [418, 278, 40, 0.85], [414, 270, -10, 0.7],
   [266, 156, -110, 0.9], [262, 166, -160, 0.7], [338, 142, -60, 0.9], [342, 150, -10, 0.7],
   [228, 436, 120, 0.6], [402, 404, 60, 0.6], [246, 300, 200, 0.6], [356, 270, -20, 0.6],
-  // crown foliage — the top of the "T" sprouting
-  [178, 66, 200, 0.95], [184, 60, 150, 0.8], [190, 74, 240, 0.7],
-  [462, 110, 70, 0.95], [468, 102, 20, 0.8], [454, 116, 120, 0.7],
-  [300, 99, -90, 0.8], [290, 96, -130, 0.65], [312, 96, -50, 0.65],
+  // leafy tip at the top of the trunk
+  ...rosette(TOP, -90, 0.95),
+  [296, 132, -150, 0.7], [304, 132, -30, 0.7],
 ]
 // Colour leaves by height, like the logo: lime up top, green, cyan, then blue lower down.
 const leafFill = (y) => (y < 130 ? 'url(#lfLime)' : y < 260 ? 'url(#lfGreen)' : y < 380 ? 'url(#lfCyan)' : 'url(#lfBlue)')
@@ -105,12 +103,6 @@ export default function TreeHero({ children }) {
             <stop offset=".85" stopColor="#12d39a" />
             <stop offset="1" stopColor="#7fe04a" />
           </linearGradient>
-          {/* crown: the logo's top bar, green on the left → lime on the curl */}
-          <linearGradient id="crownG" gradientUnits="userSpaceOnUse" x1="170" y1="100" x2="480" y2="60">
-            <stop offset="0" stopColor="#0fd0b4" />
-            <stop offset=".45" stopColor="#3ddc6a" />
-            <stop offset="1" stopColor="#b8f007" />
-          </linearGradient>
           {/* bark sheen: a soft light down the left of every limb */}
           <linearGradient id="sheenG" x1="0" x2="1">
             <stop offset="0" stopColor="#fff" stopOpacity="0" />
@@ -131,10 +123,6 @@ export default function TreeHero({ children }) {
             <stop offset="0" stopColor="#04d6ef" stopOpacity=".18" />
             <stop offset=".6" stopColor="#12d39a" stopOpacity=".07" />
             <stop offset="1" stopColor="#12d39a" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="crownGlowG" cx=".5" cy=".5" r=".5">
-            <stop offset="0" stopColor="#b8f007" stopOpacity=".22" />
-            <stop offset="1" stopColor="#b8f007" stopOpacity="0" />
           </radialGradient>
           <radialGradient id="groundG">
             <stop offset="0" stopColor="#04d6ef" stopOpacity=".35" />
@@ -157,15 +145,12 @@ export default function TreeHero({ children }) {
               <motion.path d={centre(TRUNK)} strokeWidth="64" {...grow(0.35, 1.5, reduce)} />
               {BRANCHES.map((b, i) => <motion.path key={'mb' + i} d={centre(b.P)} strokeWidth="34" {...grow(1.0 + i * 0.16, 1.0, reduce)} />)}
               {TWIGS.map((t, i) => <motion.path key={'mt' + i} d={centre(t)} strokeWidth="16" {...grow(1.6 + i * 0.08, 0.6, reduce)} />)}
-              <motion.path d={centre(CROWN_R)} strokeWidth="40" {...grow(1.7, 0.9, reduce)} />
-              <motion.path d={centre([...CROWN_L].reverse())} strokeWidth="44" {...grow(1.7, 0.7, reduce)} />
             </g>
           </mask>
         </defs>
 
         {/* atmosphere */}
         <ellipse cx="300" cy="250" rx="280" ry="230" fill="url(#canopyG)" />
-        <ellipse cx="330" cy="90" rx="190" ry="90" fill="url(#crownGlowG)" />
         <ellipse cx="300" cy="616" rx="270" ry="38" fill="url(#groundG)" />
 
         {/* ---------- wood ---------- */}
@@ -174,24 +159,18 @@ export default function TreeHero({ children }) {
             {ROOTS.map((r, i) => <path key={'r' + i} d={limb(r.P, r.w[0], r.w[1])} opacity=".75" />)}
             {BRANCHES.map((b, i) => <path key={'b' + i} d={limb(b.P, b.w[0], b.w[1])} />)}
             {TWIGS.map((t, i) => <path key={'t' + i} d={limb(t, 4.5, 1)} opacity=".9" />)}
-            <path d={limb(TRUNK, 34, 13)} />
-          </g>
-          {/* the "T" crown */}
-          <g fill="url(#crownG)" filter="url(#treeGlow)">
-            <path d={limb(CROWN_R, 15, 2.5)} />
-            <path d={limb(CROWN_L, 22, 15)} />
-            <circle cx={CROWN_L[0][0]} cy={CROWN_L[0][1]} r="11" />
+            <path d={limb(TRUNK, 34, 4)} />
           </g>
           {/* bark sheen */}
           <g fill="url(#sheenG)">
-            <path d={limb(TRUNK, 34, 13)} />
+            <path d={limb(TRUNK, 34, 4)} />
             {BRANCHES.map((b, i) => <path key={'s' + i} d={limb(b.P, b.w[0], b.w[1])} />)}
           </g>
         </g>
 
         {/* sap / data flowing up through the tree */}
         {!reduce &&
-          [TRUNK, ...BRANCHES.map((b) => b.P), CROWN_R].map((P, i) => (
+          [TRUNK, ...BRANCHES.map((b) => b.P)].map((P, i) => (
             <circle key={'p' + i} r={i === 0 ? 3 : 2.2} fill="#eaffff" filter="url(#softGlow)" opacity="0">
               <animateMotion dur={`${2.8 + i * 0.4}s`} begin={`${2.6 + i * 0.3}s`} repeatCount="indefinite" path={centre(P)} />
               <animate attributeName="opacity" values="0;1;1;0" dur={`${2.8 + i * 0.4}s`} begin={`${2.6 + i * 0.3}s`} repeatCount="indefinite" />

@@ -1,4 +1,4 @@
-﻿# Trimplin â€” new website (React + Vite)
+# Trimplin â€” new website (React + Vite)
 
 A full redesign of trimplin.com with the "Living Tree" theme (brand gradient #6FD483 â†’ #3A8590).
 All pages from the old site are included with the same URLs, so existing links and Google rankings keep working.
@@ -32,9 +32,39 @@ All text lives in `src/data/`:
 `/graphics-designing-kolkata`, `/it-development-services-kolkata`,
 `/privacy_policy`, `/terms_and_conditions`, `/payment_policy`, `/refund_and_cancellation_policy`
 
-## Forms
-Forms show the "Request Submitted" popup and offer to continue on WhatsApp with the details pre-filled.
-To also email submissions, connect a service such as Formspree or EmailJS in `src/components/InquiryForm.jsx` (`handleSubmit`).
+## Forms (backend)
+Every form (Contact page + service pages) posts to the Vercel serverless function `api/contact.js`.
+It **emails each submission, including the attachment, to your inbox** and can also **add a row to a Google Sheet**.
+Visitors then see the "Request Submitted" popup with the WhatsApp option.
+
+### 1. Email (recommended)
+1. On the Gmail / Google Workspace account that will send the mails, turn on 2-Step Verification,
+   then create an **App Password** (Google Account → Security → App passwords).
+2. In Vercel → Project → Settings → Environment Variables add:
+   - `SMTP_USER` = that email address
+   - `SMTP_PASS` = the 16-character app password
+   - `CONTACT_TO` = where enquiries should arrive (e.g. `support@trimplin.com, trimplin01@gmail.com`)
+   - (other providers: also set `SMTP_HOST` and `SMTP_PORT`)
+3. Redeploy. Replying to the email replies straight to the visitor.
+
+### 2. Google Sheet log (optional)
+1. Create a Google Sheet → Extensions → Apps Script, paste:
+   ```js
+   function doPost(e) {
+     const d = JSON.parse(e.postData.contents), f = d.fields || {}
+     SpreadsheetApp.getActiveSheet().appendRow([d.submittedAt, d.form, f.name, f.email, f.mobile,
+       f.isWhatsApp, f.subject, f.service, f.message, d.file, d.page, JSON.stringify(f)])
+     return ContentService.createTextOutput('ok')
+   }
+   ```
+2. Deploy → New deployment → Web app → Execute as *Me*, access *Anyone* → copy the URL.
+3. Add it in Vercel as `SHEET_WEBHOOK_URL` and redeploy.
+
+A submission succeeds if at least one of the two destinations is configured and works.
+Attachments are limited to 3 MB (Vercel request limit). A hidden honeypot field filters basic spam bots.
+
+**Local testing:** `npm run dev` serves only the front end; use `npx vercel dev` to run the `/api` function too
+(put the variables in a `.env.local` file, which is git-ignored).
 
 ## Logo
 The main logo is `public/logo-full.jpg`. The transparent "T" mark cut from it (`public/logo-mark.png`) is used in the navbar/footer via `src/components/Logo.jsx`, and `public/favicon.png` is the browser-tab icon.

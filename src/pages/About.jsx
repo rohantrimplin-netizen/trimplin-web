@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import PageHero from '../components/PageHero.jsx'
-import GrowthRings from '../components/GrowthRings.jsx'
+import GrowthTimeline from '../components/GrowthTimeline.jsx'
 import Icon from '../components/Icon.jsx'
+import TeamCard from '../components/TeamCard.jsx'
 import { Reveal, SectionHead, CTABand } from '../components/ui.jsx'
 import { company, values, timeline, team } from '../data/site.js'
 
@@ -77,7 +78,7 @@ export default function About() {
       <section className="section section-alt">
         <div className="container">
           <SectionHead eyebrow="By the Numbers" title="Growth you can measure" />
-          <GrowthRings />
+          <GrowthTimeline />
         </div>
       </section>
 
@@ -86,13 +87,7 @@ export default function About() {
         <div className="container">
           <SectionHead eyebrow="Leadership" title="Meet the team" />
           <div className="team-grid">
-            {team.map((m, i) => (
-              <Reveal key={m.name} delay={i * 0.07} className="team-card">
-                <div className="leaf-avatar"><span>{m.name.replace(/^(Mr|Mrs|Ms|Dr)\.\s*/, '').split(' ').map((w) => w[0]).join('')}</span></div>
-                <h3>{m.name}</h3>
-                <p>{m.role}</p>
-              </Reveal>
-            ))}
+            {team.map((m, i) => <TeamCard key={m.name} member={m} delay={i * 0.07} />)}
           </div>
           <Reveal className="center-row">
             <Link to="/services" className="btn btn-ghost">Explore Our Services <Icon name="arrow" size={16} /></Link>

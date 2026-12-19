@@ -4,21 +4,63 @@ import Icon from './Icon.jsx'
 import { company } from '../data/site.js'
 
 /*
-  Front-end form. There is no backend in this bundle, so on submit we show the
-  "Request Submitted" confirmation and offer to continue on WhatsApp with the
-  details pre-filled. To send to a server or a service such as Formspree / EmailJS,
-  replace the body of `handleSubmit` with your fetch() call.
+  Sends the form to the serverless function in /api/contact.js, which emails the
+  enquiry (with any attachment) to the Trimplin inbox and can also log it to a
+  Google Sheet. On success we show the "Request Submitted" confirmation and offer
+  to continue on WhatsApp with the details pre-filled.
 */
+const MAX_FILE = 3 * 1024 * 1024
+
+const readAsBase64 = (file) =>
+  new Promise((resolve, reject) => {
+    const r = new FileReader()
+    r.onload = () => resolve(String(r.result).split(',')[1] || '')
+    r.onerror = () => reject(r.error)
+    r.readAsDataURL(file)
+  })
+
 export default function InquiryForm({ fields, submit = 'Send Request', title, note, compact = false }) {
   const [data, setData] = useState({})
   const [done, setDone] = useState(false)
   const [fileName, setFileName] = useState({})
+  const [files, setFiles] = useState({})
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
 
   const set = (k, v) => setData((d) => ({ ...d, [k]: v }))
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setDone(true)
+    if (sending) return
+    setSending(true)
+    setError('')
+    try {
+      const file = Object.values(files).find(Boolean)
+      const payload = {
+        form: title || submit,
+        page: window.location.pathname,
+        fields: data,
+        website: e.currentTarget.elements.website?.value || '',
+        file: file ? { name: file.name, type: file.type, data: await readAsBase64(file) } : null,
+      }
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      const out = await res.json().catch(() => null)
+      if (!out) throw new Error('Our form server is not reachable right now. Please email or WhatsApp us instead.')
+      if (!res.ok || !out.ok) throw new Error(out.error || 'Something went wrong. Please try again.')
+      setDone(true)
+      setData({})
+      setFiles({})
+      setFileName({})
+      e.target.reset()
+    } catch (err) {
+      setError(err.message || 'Could not send your request. Please try again or reach us on WhatsApp.')
+    } finally {
+      setSending(false)
+    }
   }
 
   const waText = encodeURIComponent(
@@ -49,18 +91,19 @@ export default function InquiryForm({ fields, submit = 'Send Request', title, no
                 ) : f.type === 'file' ? (
                   <div className="file-drop">
                     <Icon name="upload" size={18} />
-                    <span>{fileName[f.name] || 'Click to upload — PDF, DOC, DOCX, JPG, PNG (max 5MB)'}</span>
+                    <span>{fileName[f.name] || 'Click to upload — PDF, DOC, DOCX, JPG, PNG (max 3MB)'}</span>
                     <input
                       type="file"
                       accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
                       onChange={(e) => {
                         const file = e.target.files?.[0]
-                        if (file && file.size > 5 * 1024 * 1024) {
-                          alert('File is larger than 5MB')
+                        if (file && file.size > MAX_FILE) {
+                          alert('File is larger than 3MB')
                           e.target.value = ''
                           return
                         }
                         setFileName((n) => ({ ...n, [f.name]: file?.name }))
+                        setFiles((n) => ({ ...n, [f.name]: file || null }))
                       }}
                     />
                   </div>
@@ -75,8 +118,11 @@ export default function InquiryForm({ fields, submit = 'Send Request', title, no
             )
           })}
         </div>
-        <button className="btn btn-primary btn-block" type="submit">
-          {submit} <Icon name="arrow" size={18} />
+        {/* honeypot for bots — hidden from people and screen readers */}
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp-field" />
+        {error && <p className="form-error" role="alert">{error}</p>}
+        <button className="btn btn-primary btn-block" type="submit" disabled={sending} aria-busy={sending}>
+          {sending ? 'Sending…' : <>{submit} <Icon name="arrow" size={18} /></>}
         </button>
         {note && <p className="form-note"><Icon name="lock" size={14} /> {note}</p>}
       </form>
