@@ -14,6 +14,7 @@ export default function Testimonials() {
         title="Stories from the people we’ve helped grow"
         text="Researchers, students and professionals share their experience working with Trimplin."
         crumbs={[{ label: 'Testimonials' }]}
+        art="testimonials"
       />
 
       <section className="section">

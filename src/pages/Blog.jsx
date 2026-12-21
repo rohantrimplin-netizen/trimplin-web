@@ -14,6 +14,7 @@ export default function Blog() {
         title="Insights for researchers, students & builders"
         text="Practical guides on academic writing, journal publication, research visuals and technology."
         crumbs={[{ label: 'Blog' }]}
+        art="blog"
       />
       <section className="section">
         <div className="container">

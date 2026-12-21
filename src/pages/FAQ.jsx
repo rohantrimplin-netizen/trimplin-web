@@ -14,6 +14,7 @@ export default function FAQ() {
         title="Frequently asked questions"
         text="Everything you need to know about our academic, publication, design and IT services."
         crumbs={[{ label: 'FAQ' }]}
+        art="faq"
       />
       <section className="section">
         <div className="container narrow">

@@ -12,6 +12,7 @@ export default function Services() {
         title="Expert services for academic & professional excellence"
         text="Academic guidance, IT solutions, journal publication support, design and visa services — specialised help for students, researchers and businesses."
         crumbs={[{ label: 'Services' }]}
+        art="services"
       />
 
       <section className="section">

@@ -11,7 +11,7 @@ export default function PolicyPage({ id }) {
   const d = policies[id]
   return (
     <>
-      <PageHero eyebrow="Policies" title={d.title} text={d.intro} crumbs={[{ label: d.title }]} />
+      <PageHero eyebrow="Policies" title={d.title} text={d.intro} crumbs={[{ label: d.title }]} art="policy" />
       <section className="section">
         <div className="container policy-layout">
           <aside className="policy-toc">

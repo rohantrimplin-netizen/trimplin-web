@@ -13,7 +13,7 @@ export default function ServicePage({ id }) {
 
   return (
     <>
-      <PageHero eyebrow={d.eyebrow} title={d.title} text={d.summary} crumbs={[{ label: 'Services', to: '/services' }, { label: d.eyebrow }]}>
+      <PageHero eyebrow={d.eyebrow} title={d.title} text={d.summary} crumbs={[{ label: 'Services', to: '/services' }, { label: d.eyebrow }]} art={id}>
         <div className="tag-cloud">
           {d.tags.map((t) => <span key={t}><Icon name="check" size={13} /> {t}</span>)}
         </div>

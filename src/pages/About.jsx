@@ -15,6 +15,7 @@ export default function About() {
         title="Your academic & EdTech partner across 17+ nations"
         text="Born in Kolkata, Trimplin offers academic writing support, journal publication guidance, graphics design and IT development — grown on a foundation of ethics, expertise and care."
         crumbs={[{ label: 'About' }]}
+        art="about"
       >
         <div className="badges hero-badges">
           {company.badges.map((b) => <span key={b} className="badge"><Icon name="shield" size={14} /> {b}</span>)}

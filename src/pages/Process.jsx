@@ -12,6 +12,7 @@ export default function Process() {
         title="A transparent, structured path from idea to delivery"
         text="Our five-stage methodology is designed for strong results and complete client satisfaction — across academic, IT, design and visa services."
         crumbs={[{ label: 'Process' }]}
+        art="process"
       >
         <div className="process-chips">
           {fullProcess.map((p, i) => (

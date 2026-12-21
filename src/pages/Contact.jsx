@@ -29,6 +29,7 @@ export default function Contact() {
         title="Let’s plant the seed of your next project"
         text="Tell us what you need — our team responds quickly, 24/7. Trusted by clients in 17+ countries."
         crumbs={[{ label: 'Contact' }]}
+        art="contact"
       />
       <section className="section">
         <div className="container">
