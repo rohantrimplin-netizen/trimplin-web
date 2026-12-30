@@ -63,7 +63,7 @@ export const footerLinks = {
 }
 
 export const stats = [
-  { value: 14.55, suffix: 'L+', decimals: 2, label: 'Projects Completed' },
+  { value: 20.11, suffix: 'L+', decimals: 2, label: 'Assignments Completed' }, // 20,11,500
   { value: 98, suffix: '%', label: 'Client Satisfaction' },
   { value: 6, suffix: 'L+', label: 'Happy Clients' },
   { value: 17, suffix: '+', label: 'Countries Served' },
