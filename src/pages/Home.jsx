@@ -6,17 +6,11 @@ import GrowthTimeline from '../components/GrowthTimeline.jsx'
 import TeamCard from '../components/TeamCard.jsx'
 import Icon from '../components/Icon.jsx'
 import { AnniversaryIntro, AnniversarySeal, useAnniversaryIntro } from '../components/Anniversary.jsx'
+import { BlogArt, postLink } from './Blog.jsx'
 import { Reveal, SectionHead, Marquee, FAQList, CTABand } from '../components/ui.jsx'
 import {
-  company, services, industries, homeProcess, team, testimonials, partners, blogPosts, faqGroups,
+  company, services, industries, homeProcess, team, testimonials, partners, blogPosts, homeFaq,
 } from '../data/site.js'
-
-const homeFaq = [
-  { q: 'Do you write assignments or theses from scratch?', a: faqGroups[0].items[0].a },
-  { q: 'How do you ensure the work is plagiarism-free?', a: faqGroups[0].items[1].a },
-  { q: 'Can you help with urgent deadlines?', a: faqGroups[0].items[2].a },
-  { q: 'How are your experts selected?', a: faqGroups[4].items[0].a },
-]
 
 export default function Home() {
   const intro = useAnniversaryIntro()
@@ -211,14 +205,14 @@ export default function Home() {
         <div className="container">
           <SectionHead eyebrow="Knowledge Hub" title="Fresh from our blog" />
           <div className="grid-3">
-            {blogPosts.map((b, i) => (
+            {blogPosts.slice(0, 3).map((b, i) => (
               <Reveal key={b.title} delay={i * 0.08} className="blog-card">
-                <div className={`blog-art art-${i}`}><Icon name={i === 1 ? 'chart' : 'journal'} size={40} /></div>
+                <BlogArt post={b} index={i} />
                 <div className="blog-body">
                   <span className="ktag">{b.tag}</span>
                   <h3>{b.title}</h3>
                   <p>{b.excerpt}</p>
-                  <Link to="/blog" className="link-arrow">Read more <Icon name="arrow" size={16} /></Link>
+                  <Link to={postLink(b)} className="link-arrow">Read more <Icon name="arrow" size={16} /></Link>
                 </div>
               </Reveal>
             ))}

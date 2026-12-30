@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect, useSyncExternalStore } from 'react'
 import { Routes, Route, useLocation, Link } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
@@ -10,10 +10,15 @@ import Process from './pages/Process.jsx'
 import Testimonials from './pages/Testimonials.jsx'
 import FAQ from './pages/FAQ.jsx'
 import Blog from './pages/Blog.jsx'
+import BlogPost from './pages/BlogPost.jsx'
 import Contact from './pages/Contact.jsx'
 import ServicePage from './pages/ServicePage.jsx'
 import PolicyPage from './pages/PolicyPage.jsx'
 import { company } from './data/site.js'
+import { contentVersion, onContentChange } from './data/content.js'
+
+// Loaded only when someone opens /admin, so visitors never download it.
+const AdminApp = lazy(() => import('./admin/AdminApp.jsx'))
 
 const titles = {
   '/': 'Trimplin | Academic Writing, Journal Publication, Design & IT — Kolkata',
@@ -37,7 +42,7 @@ const titles = {
 function ScrollManager() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    document.title = titles[pathname] || 'Trimplin'
+    if (!pathname.startsWith('/blog/')) document.title = titles[pathname] || 'Trimplin'
     if (hash) {
       const el = document.querySelector(hash)
       if (el) return el.scrollIntoView({ behavior: 'smooth' })
@@ -47,7 +52,7 @@ function ScrollManager() {
   return null
 }
 
-function NotFound() {
+export function NotFound() {
   return (
     <section className="section notfound">
       <div className="container center">
@@ -61,6 +66,11 @@ function NotFound() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
+  useSyncExternalStore(onContentChange, contentVersion) // re-render when saved edits arrive
+  if (/^\/admin(\/|$)/.test(pathname)) {
+    return <Suspense fallback={null}><AdminApp /></Suspense>
+  }
   return (
     <>
       <ScrollManager />
@@ -76,6 +86,7 @@ export default function App() {
           <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost notFound={<NotFound />} />} />
           <Route path="/contacts" element={<Contact />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/academic-writing-services-kolkata" element={<ServicePage key="a" id="academic" />} />

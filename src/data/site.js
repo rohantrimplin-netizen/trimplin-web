@@ -336,21 +336,37 @@ export const partners = [
   { name: 'Lumexa Learning', logo: '/partners/lumexa.png' },
 ]
 
+// `body` is the article text: blank lines separate paragraphs, a line starting with "## " is a heading.
 export const blogPosts = [
   {
     title: 'How to Structure a Research Paper for High-Impact Journals',
+    slug: 'how-to-structure-a-research-paper-for-high-impact-journals',
     tag: 'Publication',
     excerpt: 'From abstract to discussion — the structure reviewers expect, and the mistakes that trigger desk rejection.',
+    image: '',
+    date: '',
+    published: true,
+    body: '',
   },
   {
     title: 'Data Visualization Best Practices for Academic Research',
+    slug: 'data-visualization-best-practices-for-academic-research',
     tag: 'Design',
     excerpt: 'Choosing the right chart, getting DPI and colour models right, and making figures that pass journal checks.',
+    image: '',
+    date: '',
+    published: true,
+    body: '',
   },
   {
     title: 'The Complete Guide to Responding to Reviewer Comments',
+    slug: 'the-complete-guide-to-responding-to-reviewer-comments',
     tag: 'Publication',
     excerpt: 'How to write point-by-point responses that are polite, evidence-backed and persuasive.',
+    image: '',
+    date: '',
+    published: true,
+    body: '',
   },
 ]
 
@@ -415,6 +431,26 @@ export const faqGroups = [
         a: 'Every project is covered by NDAs, encrypted channels and secure servers. Client privacy is our top priority.',
       },
     ],
+  },
+]
+
+// The four questions shown on the home page.
+export const homeFaq = [
+  {
+    q: 'Do you write assignments or theses from scratch?',
+    a: 'We provide academic guidance, editing, formatting and tutoring — not ghostwriting for submission. Our services are plagiarism-free, ethical and university-compliant.',
+  },
+  {
+    q: 'How do you ensure the work is plagiarism-free?',
+    a: 'Every draft is checked for originality and citation alignment. AI-check and plagiarism reports are available on request.',
+  },
+  {
+    q: 'Can you help with urgent deadlines?',
+    a: 'Yes. Our 24/7 academic experts handle urgent submissions with priority delivery.',
+  },
+  {
+    q: 'How are your experts selected?',
+    a: 'All experts hold Master’s or PhD degrees with proven experience, and are screened through tests, interviews and credential verification.',
   },
 ]
 

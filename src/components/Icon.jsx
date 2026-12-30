@@ -42,6 +42,8 @@ const P = {
   youtube: <><rect x="2" y="5" width="20" height="14" rx="4" /><path d="m10 9 5 3-5 3z" /></>,
 }
 
+export const iconNames = Object.keys(P)
+
 export default function Icon({ name, size = 22, className = '', stroke = 1.7 }) {
   if (name === 'x-social') name = 'x'
   return (

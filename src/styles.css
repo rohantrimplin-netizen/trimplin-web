@@ -813,3 +813,9 @@ textarea { resize: vertical; }
 .hp-field { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .form-error { margin: 0 0 0.9rem; padding: 0.7rem 0.9rem; border-radius: 12px; border: 1px solid rgba(255, 110, 110, 0.4); background: rgba(255, 90, 90, 0.08); color: #ffb3b3; font-size: 0.9rem; }
 .btn[disabled] { opacity: 0.7; cursor: progress; }
+
+/* ---------- Blog articles ---------- */
+.blog-cover { display: block; width: 100%; height: 180px; object-fit: cover; }
+.article img { display: block; width: 100%; border-radius: var(--radius); margin-bottom: 2rem; }
+.article h2 { font-size: 1.5rem; margin: 2.2rem 0 0.8rem; }
+.article p { font-size: 1.06rem; color: #c3d8ce; white-space: pre-line; }

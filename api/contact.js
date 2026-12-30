@@ -1,6 +1,7 @@
 // Vercel serverless function: receives every website form submission and
 //   1) emails it (with any attachment) to the Trimplin inbox, and
-//   2) optionally appends it to a Google Sheet (if SHEET_WEBHOOK_URL is set).
+//   2) saves it for the admin panel (/admin → Enquiries) when storage is connected, and
+//   3) optionally appends it to a Google Sheet (if SHEET_WEBHOOK_URL is set).
 //
 // Environment variables (Vercel → Project → Settings → Environment Variables):
 //   SMTP_USER          Gmail / Google Workspace address that sends the mail
@@ -15,6 +16,8 @@
 import nodemailer from 'nodemailer'
 import { mkdir, appendFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { randomBytes } from 'node:crypto'
+import { hset, putBlob, storeKind } from './_lib/store.js'
 
 const MAX_FILE_BYTES = 3 * 1024 * 1024 // Vercel caps request bodies at 4.5 MB; base64 adds ~33%
 const ALLOWED_EXT = /\.(pdf|docx?|jpe?g|png)$/i
@@ -74,13 +77,14 @@ export default async function handler(req, res) {
     sendMail({ form, fields, html, text, attachments }),
     saveToSheet(record),
     saveToFile(record, attachments),
+    saveToAdmin(record, attachments),
   ])
-  results.forEach((r, i) => r.status === 'rejected' && console.error(`contact: ${['email', 'sheet', 'file'][i]} failed`, r.reason))
+  results.forEach((r, i) => r.status === 'rejected' && console.error(`contact: ${['email', 'sheet', 'file', 'admin'][i]} failed`, r.reason))
 
   // Succeed if at least one destination stored the enquiry.
   const delivered = results.some((r) => r.status === 'fulfilled' && r.value)
   if (!delivered) {
-    console.error('contact: no destination configured — set SMTP_USER/SMTP_PASS or SHEET_WEBHOOK_URL')
+    console.error('contact: no destination configured — set SMTP_USER/SMTP_PASS, SHEET_WEBHOOK_URL or connect storage')
     return res.status(500).json({ ok: false, error: 'Could not send your request. Please try WhatsApp or email us.' })
   }
   return res.status(200).json({ ok: true })
@@ -105,6 +109,24 @@ async function sendMail({ form, fields, html, text, attachments }) {
     html,
     attachments,
   })
+  return true
+}
+
+async function saveToAdmin(record, attachments) {
+  if (!storeKind()) return false
+  const id = `${Date.now().toString(36)}-${randomBytes(6).toString('hex')}`
+  const item = { ...record, id, status: 'new', note: '' }
+  const file = attachments[0]
+  if (file) {
+    // A failed attachment must not lose the enquiry itself.
+    try {
+      await putBlob(`att-${id}`, { name: file.filename, type: file.contentType || '', buffer: file.content })
+      item.fileId = `att-${id}`
+    } catch (err) {
+      console.error('contact: attachment not saved', err)
+    }
+  }
+  await hset('enquiries', id, item)
   return true
 }
 
