@@ -8,7 +8,7 @@ import Icon from './Icon.jsx'
    10 YEARS OF TRIMPLIN
    A bold "1" and "0" drawn in the Trimplin logo gradient
    (lime → green → cyan → blue → navy), framed by a ring of ten
-   segments that light up one per year — 2017 is year one, 2026 is year ten.
+   segments that light up one per year — 2017 is year one, 2027 is year ten.
    ===================================================================== */
 
 export const ANNIVERSARY = { years: 10, storageKey: 'trimplin-10y-intro' }
@@ -23,7 +23,7 @@ export const BRAND = {
 }
 
 const EASE = [0.65, 0, 0.35, 1]
-const FOUNDED = 2017
+const FOUNDED = 2018
 
 // ---- geometry (viewBox 560 × 420) --------------------------------------
 const C = { x: 280, y: 210 } // centre of the composition
@@ -330,7 +330,7 @@ export function AnniversaryIntro({ open, onClose }) {
 /* ---------------------------------------------------------------------- */
 // Persistent rotating seal in the hero. Click to replay the intro.
 export function AnniversarySeal({ onClick, hidden }) {
-  const text = 'TEN YEARS OF TRIMPLIN  •  2017 — 2026  •  '
+  const text = 'TEN YEARS OF TRIMPLIN  •  2017 — 2027  •  '
   return (
     <motion.button
       type="button"
